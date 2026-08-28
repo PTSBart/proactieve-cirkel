@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proactieve Cirkel – PTS Maasmechelen</title>
+<style>
+  :root {
+    --oranje: #E8600A;
+    --oranje-licht: #FFF3EB;
+    --oranje-mid: #FDDEC8;
+    --blauw: #1A5276;
+    --blauw-licht: #EBF3FB;
+    --blauw-mid: #AED6F1;
+    --groen: #1E8449;
+    --groen-licht: #EAFAF1;
+    --grijs: #F5F5F5;
+    --grijs-donker: #555;
+    --wit: #FFFFFF;
+    --tekst: #1A1A1A;
+    --rand: #E0E0E0;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #F8F6F2;
+    color: var(--tekst);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, var(--blauw) 0%, #2E86C1 100%);
+    color: white;
+    padding: 2rem 1.5rem 1.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 80% 20%, rgba(255,255,255,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .header-cirkel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+  .cirkel-icon {
+    width: 54px; height: 54px;
+    border: 3px solid rgba(255,255,255,0.5);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    background: rgba(255,255,255,0.12);
+  }
+  header h1 {
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  header p.sub {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-top: 0.3rem;
+  }
+  .badge-school {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 0.2rem 0.8rem;
+    font-size: 0.78rem;
+    margin-top: 0.6rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* NAV TABS */
+  nav.tabs {
+    display: flex;
+    background: white;
+    border-bottom: 2px solid var(--rand);
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  nav.tabs::-webkit-scrollbar { display: none; }
+  nav.tabs button {
+    flex: none;
+    padding: 0.9rem 1.2rem;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--grijs-donker);
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  nav.tabs button.actief {
+    color: var(--blauw);
+    border-bottom-color: var(--blauw);
+    background: var(--blauw-licht);
+  }
+  nav.tabs button:hover:not(.actief) {
+    background: var(--grijs);
+    color: var(--blauw);
+  }
+
+  /* SECTIONS */
+  .sectie { display: none; padding: 1.5rem 1rem 3rem; max-width: 860px; margin: 0 auto; }
+  .sectie.actief { display: block; }
+
+  /* CARD */
+  .card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.4rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.2rem;
+    border: 1px solid var(--rand);
+  }
+  .card-titel {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--blauw);
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .card p { font-size: 0.92rem; line-height: 1.65; color: #333; margin-bottom: 0.5rem; }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* STAPPEN */
+  .stap-lijst { list-style: none; counter-reset: stap; }
+  .stap-item {
+    counter-increment: stap;
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: white;
+    border-radius: 10px;
+    margin-bottom: 0.8rem;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--blauw);
+    align-items: flex-start;
+  }
+  .stap-nr {
+    min-width: 34px; height: 34px;
+    background: var(--blauw);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  .stap-content h3 { font-size: 0.95rem; font-weight: 700; color: var(--blauw); margin-bottom: 0.3rem; }
+  .stap-content p { font-size: 0.88rem; line-height: 1.6; color: #444; }
+
+  /* AFSPRAKEN */
+  .afspraak-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+  }
+  .afspraak-item {
+    background: var(--blauw-licht);
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--blauw-mid);
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+  }
+  .afspraak-item .ic { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.05rem; }
+  .afspraak-item p { font-size: 0.85rem; color: #1A3950; line-height: 1.5; }
+  .afspraak-item strong { color: var(--blauw); }
+
+  /* VRAGENBIBLIOTHEEK */
+  .zoek-balk {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+  .zoek-balk input {
+    flex: 1;
+    min-width: 200px;
+    padding: 0.65rem 1rem;
+    border: 2px solid var(--rand);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .zoek-balk input:focus { border-color: var(--blauw); }
+  .filter-knoppen {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  .filter-knop {
+    padding: 0.4rem 0.9rem;
+    border-radius: 20px;
+    border: 2px solid var(--rand);
+    background: white;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--grijs-donker);
+    transition: all 0.18s;
+  }
+  .filter-knop.actief, .filter-knop:hover {
+    background: var(--blauw);
+    color: white;
+    border-color: var(--blauw);
+  }
+  .vraag-teller {
+    font-size: 0.82rem;
+    color: var(--grijs-donker);
+    margin-bottom: 0.8rem;
+    font-style: italic;
+  }
+  .vraag-lijst { display: grid; gap: 0.5rem; }
+  .vraag-item {
+    background: white;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    border: 1px solid var(--rand);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #222;
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    transition: border-color 0.15s;
+    cursor: default;
+  }
+  .vraag-item:hover { border-color: var(--blauw-mid); background: var(--blauw-licht); }
+  .vraag-item .cat-badge {
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-top: 0.15rem;
+  }
+  .vraag-item .vraag-tekst { flex: 1; }
+
+  /* Cat kleuren */
+  .cat-kennismaking { background: #FFF3EB; color: #C0471A; border: 1px solid #FDDEC8; }
+  .cat-school { background: #EBF3FB; color: #1A5276; border: 1px solid #AED6F1; }
+  .cat-waarden { background: #EAFAF1; color: #1E6B3A; border: 1px solid #A9DFBF; }
+  .cat-toekomst { background: #F8F0FF; color: #6B2FAA; border: 1px solid #D2B4F5; }
+  .cat-groep { background: #FFF9E6; color: #7D6008; border: 1px solid #FAE9A0; }
+  .cat-bewustwording { background: #FEF0F0; color: #922B21; border: 1px solid #F5B7B1; }
+  .cat-digitaal { background: #E8F8FF; color: #154360; border: 1px solid #A8D8EF; }
+
+  /* SPREEKSTOK IDEEËN */
+  .stok-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 0.7rem;
+  }
+  .stok-item {
+    background: var(--oranje-licht);
+    border: 1px solid var(--oranje-mid);
+    border-radius: 10px;
+    padding: 0.8rem 0.9rem;
+    text-align: center;
+    font-size: 0.88rem;
+    color: #7D3210;
+  }
+  .stok-item .emoji { font-size: 1.6rem; display: block; margin-bottom: 0.3rem; }
+
+  /* ENERGIZERS sectie */
+  .energizer-item {
+    background: white;
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 0.7rem;
+    border-left: 4px solid var(--groen);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #333;
+  }
+  .energizer-item .enl { font-weight: 700; color: var(--groen); font-size: 0.88rem; margin-bottom: 0.25rem; }
+
+  /* MIXER sectie */
+  .mixer-groep { margin-bottom: 1.2rem; }
+  .mixer-groep h3 {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--grijs-donker);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.6rem;
+    border-bottom: 2px solid var(--rand);
+    padding-bottom: 0.3rem;
+  }
+  .mixer-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .mixer-tag {
+    background: var(--groen-licht);
+    border: 1px solid #A9DFBF;
+    color: #1A5E36;
+    border-radius: 20px;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.83rem;
+  }
+
+  /* KOPIEER KNOP */
+  .kopieerbalk {
+    display: flex; gap: 0.5rem; align-items: center; margin-top: 0.6rem; flex-wrap: wrap;
+  }
+  .kopieer-knop {
+    padding: 0.35rem 0.8rem;
+    background: var(--blauw);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.18s;
+  }
+  .kopieer-knop:hover { background: #154680; }
+
+  /* INFO BOX */
+  .info-box {
+    background: var(--oranje-licht);
+    border: 1px solid var(--oranje-mid);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1.2rem;
+    font-size: 0.88rem;
+    color: #7D3210;
+    line-height: 1.6;
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+  }
+  .info-box .info-ic { font-size: 1.3rem; flex-shrink: 0; }
+
+  /* LEEG */
+  .leeg-melding {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: var(--grijs-donker);
+    font-size: 0.9rem;
+  }
+  .leeg-melding .emoji { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
+
+  /* SECTION HEADER */
+  .sect-header {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 2px solid var(--rand);
+  }
+  .sect-header h2 { font-size: 1.15rem; font-weight: 700; color: var(--blauw); }
+  .sect-header .ic { font-size: 1.4rem; }
+
+  /* WILLEKEURIG */
+  .willekeurig-knop {
+    display: block;
+    width: 100%;
+    padding: 0.9rem;
+    background: linear-gradient(135deg, var(--blauw), #2E86C1);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 1rem;
+    transition: opacity 0.2s;
+  }
+  .willekeurig-knop:hover { opacity: 0.9; }
+  .willekeurig-resultaat {
+    background: var(--blauw-licht);
+    border: 2px solid var(--blauw-mid);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    font-size: 1.1rem;
+    color: var(--blauw);
+    font-weight: 600;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.5;
+    margin-bottom: 0.5rem;
+  }
+  .willekeurig-categorie {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--grijs-donker);
+    font-style: italic;
+    margin-bottom: 1rem;
+  }
+
+  @media (max-width: 600px) {
+    .stap-item { padding: 0.8rem; }
+    .sectie { padding: 1rem 0.75rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-cirkel">
+    <div class="cirkel-icon">🔵</div>
+    <div>
+      <h1>Proactieve Cirkel</h1>
+      <p class="sub">Verbinding vóór er problemen zijn</p>
+    </div>
+  </div>
+  <div class="badge-school">PTS Maasmechelen · Klasmap Leerkrachten</div>
+</header>
+
+<nav class="tabs">
+  <button class="actief" onclick="toonSectie('wat', this)">💡 Wat & Waarom</button>
+  <button onclick="toonSectie('stappen', this)">📋 Stappen</button>
+  <button onclick="toonSectie('afspraken', this)">📌 Afspraken</button>
+  <button onclick="toonSectie('vragen', this)">💬 Vragenbibliotheek</button>
+  <button onclick="toonSectie('willekeurig', this)">🎲 Willekeurige vraag</button>
+  <button onclick="toonSectie('energizers', this)">⚡ Energizers & Mixers</button>
+</nav>
+
+<!-- WAT & WAAROM -->
+<section class="sectie actief" id="wat">
+  <div class="sect-header">
+    <span class="ic">💡</span>
+    <h2>Wat is een proactieve cirkel?</h2>
+  </div>
+
+  <div class="info-box">
+    <span class="info-ic">ℹ️</span>
+    <div>
+      <strong>Proactief = vóór de problemen.</strong> De proactieve cirkel wordt ingezet in <em>vredestijd</em> — niet om problemen op te lossen, maar om verbondenheid en een positieve klassfeer op te bouwen. Voor pestproblemen gebruik je een herstelcirkel (met iemand die herstelgericht opgeleid is).
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-titel">🔵 Het principe</div>
+    <p>Iedereen zit in een cirkel: gelijkwaardige posities, gelijke aandacht en tijd. Doordat iedereen elkaar kan zien en het proces verloopt volgens vaste afspraken, ontstaat er vertrouwen en veiligheid.</p>
+    <p>De uitkomst is ieders verantwoordelijkheid — iedereen komt aan bod.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-titel">🎯 Waarom inzetten?</div>
+    <p>✅ Werkt aan <strong>verbondenheid</strong> en een positieve klassfeer</p>
+    <p>✅ Leerlingen leren aandachtig en respectvol <strong>luisteren</strong></p>
+    <p>✅ Leerlingen leren spreken in <strong>positieve taal</strong></p>
+    <p>✅ Elke leerling krijgt de kans iets te zeggen — <strong>niemand valt weg</strong></p>
+    <p>✅ Liefst <strong>dagelijks of wekelijks</strong> inzetten voor het beste effect</p>
+  </div>
+
+  <div class="card">
+    <div class="card-titel">🆚 Proactieve vs. Herstelcirkel</div>
+    <p><strong>Proactief:</strong> preventief, positief, in vredestijd → iedereen leert de methodiek kennen</p>
+    <p><strong>Herstelcirkel:</strong> voor als er een probleem is (bijv. pestgedrag) → alleen met herstelgerichte begeleiding</p>
+    <p style="margin-top:0.5rem; font-style:italic; color:#666; font-size:0.85rem;">Wanneer leerlingen vertrouwd zijn met proactieve cirkels, is de stap naar een herstelcirkel makkelijker.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-titel">📌 Rol van de leerkracht (moderator)</div>
+    <p><strong>1. Afspraken toelichten en bewaken</strong> — je zorgt dat iedereen het woord krijgt en de regels worden nageleefd.</p>
+    <p><strong>2. Positieve appreciatie geven</strong> — bedank altijd elke leerling voor hun inbreng, ook wie gepast heeft. Dit kan mondeling of via oogcontact + hoofdknik.</p>
+    <p><strong>3. Geen feedback geven op inbreng</strong> — ook als moderator geef je nooit een mening over wat een leerling zegt.</p>
+    <p><strong>4. Spreekstok gebruiken</strong> — een voorwerp dat aangeeft wie er aan het woord is: microfoon, bal, stokje, balpen…</p>
+  </div>
+</section>
+
+<!-- STAPPEN -->
+<section class="sectie" id="stappen">
+  <div class="sect-header">
+    <span class="ic">📋</span>
+    <h2>Stappenplan moderator</h2>
+  </div>
+
+  <div class="info-box">
+    <span class="info-ic">⏱️</span>
+    <div>Weinig tijd? Gebruik dan alleen de basisrichtlijnen (stap 1) en één vraag. Een korte cirkel van 5 minuten is al waardevol!</div>
+  </div>
+
+  <ol class="stap-lijst">
+    <li class="stap-item">
+      <div class="stap-nr">1</div>
+      <div class="stap-content">
+        <h3>Optioneel: start met een energizer of mixer</h3>
+        <p>Gebruik een korte energizer om verbinding te leggen vóór de leerlingen stil moeten zitten. Een mixer zorgt voor afwisseling in wie naast wie zit.</p>
+      </div>
+    </li>
+    <li class="stap-item">
+      <div class="stap-nr">2</div>
+      <div class="stap-content">
+        <h3>Nodig uit in een cirkel</h3>
+        <p>Zorg dat iedereen elkaar kan zien. Leg uit wat de bedoeling is. Online of bij tijdgebrek: ook op de eigen plaats of via video blijven zitten kan.</p>
+      </div>
+    </li>
+    <li class="stap-item">
+      <div class="stap-nr">3</div>
+      <div class="stap-content">
+        <h3>Overlopen van de afspraken</h3>
+        <p>Loop de basisafspraken door (zie tab 'Afspraken'). Voeg extra afspraken toe als je dat nodig acht. Schrijf ze eventueel op en deel ze in de cirkel.</p>
+      </div>
+    </li>
+    <li class="stap-item">
+      <div class="stap-nr">4</div>
+      <div class="stap-content">
+        <h3>Iedereen akkoord? Spreek een volgorde af</h3>
+        <p>Vraag expliciet: "Is iedereen akkoord?" Spreek dan af wie start: "Wie is er het vroegst jarig?" / "Wie geeft het woord door aan wie?"</p>
+        <p style="margin-top:0.4rem; font-size:0.84rem; color:#666;">💡 Spreekstok-tip: de persoon die de stok heeft, spreekt. Daarna geven ze hem door.</p>
+      </div>
+    </li>
+    <li class="stap-item">
+      <div class="stap-nr">5</div>
+      <div class="stap-content">
+        <h3>Stel de cirkelvraag</h3>
+        <p>Kies één duidelijke vraag of thema. Leerlingen mogen hun antwoord eventueel 1 minuut schriftelijk voorbereiden. Bedank elke leerling na hun inbreng.</p>
+      </div>
+    </li>
+    <li class="stap-item">
+      <div class="stap-nr">6</div>
+      <div class="stap-content">
+        <h3>Controleer wie gepast heeft</h3>
+        <p>Ga na het rondje langs bij wie gepast heeft: "Wil je nog iets toevoegen?" Ze mogen opnieuw passen — bedank hen dan opnieuw.</p>
+      </div>
+    </li>
+    <li class="stap-item">
+      <div class="stap-nr">7</div>
+      <div class="stap-content">
+        <h3>Sluit af en bedank de groep</h3>
+        <p>Bedank iedereen voor hun inbreng. Optioneel: vraag of er leerlingen zijn die nog willen reageren op de cirkel (extra rondje).</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<!-- AFSPRAKEN -->
+<section class="sectie" id="afspraken">
+  <div class="sect-header">
+    <span class="ic">📌</span>
+    <h2>Afspraken cirkel</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-titel">Basisafspraken (altijd)</div>
+    <div class="afspraak-grid">
+      <div class="afspraak-item">
+        <span class="ic">🎙️</span>
+        <p><strong>Je krijgt het woord</strong><br>Niet door elkaar praten. De moderator geeft het woord of je geeft de spreekstok door.</p>
+      </div>
+      <div class="afspraak-item">
+        <span class="ic">🙋</span>
+        <p><strong>Je spreekt vanuit je 'ik'</strong><br>Geen "hetzelfde als mijn buur." Start je antwoord met "Ik…"</p>
+      </div>
+      <div class="afspraak-item">
+        <span class="ic">😊</span>
+        <p><strong>Positieve (lichaams)taal</strong><br>Geen scheldwoorden, ogen rollen, enz. Respectvolle houding.</p>
+      </div>
+      <div class="afspraak-item">
+        <span class="ic">💭</span>
+        <p><strong>Eigen mening</strong><br>Iedereen mag zijn/haar/hun mening formuleren — op een respectvolle manier.</p>
+      </div>
+      <div class="afspraak-item">
+        <span class="ic">🚫</span>
+        <p><strong>Geen feedback op feedback</strong><br>Na een inbreng geeft niemand (ook de moderator niet!) zijn mening over het antwoord.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-titel">Optionele extra afspraken</div>
+    <div class="afspraak-grid">
+      <div class="afspraak-item">
+        <span class="ic">✋</span>
+        <p><strong>Je mag passen</strong><br>Geen antwoord of nog nadenken? Passen mag altijd. Achteraf opnieuw aanbieden.</p>
+      </div>
+      <div class="afspraak-item">
+        <span class="ic">⭕</span>
+        <p><strong>Buitencirkel</strong><br>Wie de afspraken niet naleeft, kan in de buitencirkel zitten: luisteren zonder inbreng. Terug aansluiten wanneer ze er klaar voor zijn.</p>
+      </div>
+      <div class="afspraak-item">
+        <span class="ic">🤫</span>
+        <p><strong>Blijft in de cirkel</strong><br>Wat in de cirkel gezegd wordt, blijft in de cirkel. (Voeg toe bij gevoelige thema's.)</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-titel">🎤 Spreekstok ideeën</div>
+    <div class="stok-grid" id="stokGrid"></div>
+  </div>
+</section>
+
+<!-- VRAGENBIBLIOTHEEK -->
+<section class="sectie" id="vragen">
+  <div class="sect-header">
+    <span class="ic">💬</span>
+    <h2>Vragenbibliotheek</h2>
+  </div>
+
+  <div class="zoek-balk">
+    <input type="text" id="zoekInput" placeholder="🔍 Zoek op trefwoord…" oninput="filterVragen()">
+  </div>
+  <div class="filter-knoppen" id="filterKnoppen"></div>
+  <div class="vraag-teller" id="vraagTeller"></div>
+  <div class="vraag-lijst" id="vraagLijst"></div>
+</section>
+
+<!-- WILLEKEURIG -->
+<section class="sectie" id="willekeurig">
+  <div class="sect-header">
+    <span class="ic">🎲</span>
+    <h2>Willekeurige vraag</h2>
+  </div>
+
+  <div class="card">
+    <p>Kies een categorie en klik op de knop voor een willekeurige cirkelvraag. Handig als je snel wil starten!</p>
+  </div>
+
+  <div class="filter-knoppen" id="willFilterKnoppen"></div>
+
+  <button class="willekeurig-knop" onclick="willekeurigeVraag()">🎲 Nieuwe willekeurige vraag</button>
+  <div class="willekeurig-resultaat" id="willResultaat">Klik op de knop voor een vraag</div>
+  <div class="willekeurig-categorie" id="willCategorie"></div>
+  <div style="text-align:center">
+    <button class="kopieer-knop" onclick="kopieerWillekeurig()">📋 Kopieer vraag</button>
+  </div>
+</section>
+
+<!-- ENERGIZERS & MIXERS -->
+<section class="sectie" id="energizers">
+  <div class="sect-header">
+    <span class="ic">⚡</span>
+    <h2>Energizers & Mixers</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-titel">⚡ Wat is het verschil?</div>
+    <p><strong>Energizers</strong> onderbreken het lesgebeuren kort: geven energie, verhogen concentratie, activeren of ontspannen. Bij de start van een proactieve cirkel leggen ze al spelend verbinding.</p>
+    <p><strong>Mixers</strong> zorgen dat niet steeds dezelfde leerlingen naast elkaar zitten. Het onderscheid is niet altijd duidelijk — een energizer kan ook een mixer zijn.</p>
+  </div>
+
+  <div class="sect-header" style="margin-top:1.5rem;">
+    <span class="ic">⚡</span>
+    <h2>Energizers</h2>
+  </div>
+  <div id="energizerLijst"></div>
+
+  <div class="sect-header" style="margin-top:1.5rem;">
+    <span class="ic">🔀</span>
+    <h2>Mixers</h2>
+  </div>
+  <div class="card">
+    <div class="mixer-groep">
+      <h3>Zonder materiaal</h3>
+      <div class="mixer-tags" id="mixerZonder"></div>
+    </div>
+    <div class="mixer-groep" style="margin-top:1rem;">
+      <h3>Met materiaal</h3>
+      <div id="mixerMet"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+// ===================== DATA =====================
+
+const VRAGEN = [
+  // Kennismaking
+  { tekst: "Hoe oud ben je?", cat: "kennismaking" },
+  { tekst: "Waar woon je?", cat: "kennismaking" },
+  { tekst: "Wat zijn je hobby's?", cat: "kennismaking" },
+  { tekst: "Wat heb je gisteren gegeten?", cat: "kennismaking" },
+  { tekst: "Wat is je lievelingskleur?", cat: "kennismaking" },
+  { tekst: "Van welke muziek houd je?", cat: "kennismaking" },
+  { tekst: "Waar woon je liever: stad of platteland?", cat: "kennismaking" },
+  { tekst: "Welke drie dingen zou je meenemen naar een onbewoond eiland?", cat: "kennismaking" },
+  { tekst: "Wat was je leukste vakantie tot nu toe?", cat: "kennismaking" },
+  { tekst: "Naar welk soort films kijk je het liefst?", cat: "kennismaking" },
+  { tekst: "Wat is je lievelingseten?", cat: "kennismaking" },
+  { tekst: "Wie is je favoriete acteur/actrice?", cat: "kennismaking" },
+  { tekst: "Heb je huisdieren?", cat: "kennismaking" },
+  { tekst: "Heb je broers en/of zussen?", cat: "kennismaking" },
+  { tekst: "Welk seizoen vind je het leukst: lente, zomer, herfst of winter?", cat: "kennismaking" },
+  { tekst: "Ben je een ochtend- of avondmens?", cat: "kennismaking" },
+  { tekst: "Bergen of strand?", cat: "kennismaking" },
+  { tekst: "Hartig of zoet broodbeleg?", cat: "kennismaking" },
+  { tekst: "Wat drink je het liefst?", cat: "kennismaking" },
+  { tekst: "Je staat bij de ijssalon en kiest twee smaken ijs, welke?", cat: "kennismaking" },
+  { tekst: "Welk land wil je heel graag bezoeken?", cat: "kennismaking" },
+  { tekst: "Wat doe je het liefst in je vrije tijd?", cat: "kennismaking" },
+  { tekst: "Waar ga je het liefst uit?", cat: "kennismaking" },
+  { tekst: "Wat is je favoriete afhaalmaaltijd?", cat: "kennismaking" },
+  { tekst: "Welk lied raakt jou het meest?", cat: "kennismaking" },
+  { tekst: "In welke kleding voel jij je het prettigst?", cat: "kennismaking" },
+  { tekst: "Welke groente lust je niet?", cat: "kennismaking" },
+  { tekst: "Bij welk concert sta je het liefst vooraan?", cat: "kennismaking" },
+  { tekst: "Hoe zou jij je beste vriend(in) omschrijven?", cat: "kennismaking" },
+  { tekst: "Als je iemand anders mag zijn voor een dag, wie zou dat zijn?", cat: "kennismaking" },
+  { tekst: "Wat is het meest avontuurlijke dat je ooit hebt gedaan?", cat: "kennismaking" },
+  { tekst: "Wat is je favoriete tv-programma?", cat: "kennismaking" },
+  { tekst: "Welke achtbaan is de engste waar je ooit in gezeten hebt?", cat: "kennismaking" },
+  { tekst: "Als ik je nu duizend euro geef, wat zou je dan kopen?", cat: "kennismaking" },
+  { tekst: "Wat is het meest roekeloze wat je ooit hebt gedaan?", cat: "kennismaking" },
+  { tekst: "Wat is je beste versiertruc ooit?", cat: "kennismaking" },
+  { tekst: "Aan welk feest heb jij de leukste herinneringen?", cat: "kennismaking" },
+  { tekst: "Waar ben je geboren? In welke landen heb je gewoond?", cat: "kennismaking" },
+  { tekst: "Hoe zou je jezelf omschrijven in 5 woorden?", cat: "kennismaking" },
+  { tekst: "Een stad of gebied waar ik nog heen wil, is…", cat: "kennismaking" },
+  { tekst: "Als je superman zou zijn, welke superkracht zou je dan kiezen? Waarom?", cat: "kennismaking" },
+  { tekst: "Welk is de beste aprilgrap die je ooit hebt gehoord?", cat: "kennismaking" },
+  { tekst: "Als je drie wensen kreeg, welke zouden het zijn?", cat: "kennismaking" },
+  { tekst: "Wanneer je overal ter wereld kon leven, waar zou dat zijn?", cat: "kennismaking" },
+  { tekst: "Wat was je eerste indruk van de school?", cat: "school" },
+  // School & vak
+  { tekst: "Wat is je leukste vak op school?", cat: "school" },
+  { tekst: "Wat vind je het stomste vak op school?", cat: "school" },
+  { tekst: "Wie is je favoriete leraar?", cat: "school" },
+  { tekst: "Wat moet er in deze lessen gebeuren zodat je nadien zegt: het waren boeiende, zinvolle lessen?", cat: "school" },
+  { tekst: "Wat neem je mee uit deze les? Wat vond je bijzonder interessant?", cat: "school" },
+  { tekst: "Wat wil je in dit vak bereiken? Wat wil je leren?", cat: "school" },
+  { tekst: "Hoe kan je bijdragen aan een goede werkomgeving?", cat: "school" },
+  { tekst: "Wat zou je veranderen aan de speelplaats?", cat: "school" },
+  { tekst: "Wanneer heb je respect gekregen?", cat: "school" },
+  { tekst: "Wat kan je doen, wat je nu niet of te weinig doet, om je beter te voelen in de klas?", cat: "school" },
+  { tekst: "Hoe is het om hier vandaag op school/in de klas te zijn?", cat: "school" },
+  // Groep & samenwerking
+  { tekst: "Wat zorgt ervoor dat jij je goed voelt in de groep?", cat: "groep" },
+  { tekst: "Benoem 1 ding dat je op prijs stelt in onze groep.", cat: "groep" },
+  { tekst: "Waar ben je goed in? Hoe zou je dit kunnen inzetten om een klasgenoot te ondersteunen?", cat: "groep" },
+  { tekst: "Wat heb je nodig om je goed te voelen in de klas?", cat: "groep" },
+  { tekst: "Wat zijn de kwaliteiten van een goede leerkracht?", cat: "groep" },
+  { tekst: "Wat zijn onze sterktes als groep?", cat: "groep" },
+  { tekst: "Wat is jou in positieve zin opgevallen aan de klasgenoot die nu links van je zit?", cat: "groep" },
+  { tekst: "Hoe ga jij om met kritiek geven en krijgen?", cat: "groep" },
+  { tekst: "Kan je hulp vragen? Hoe doe je dat?", cat: "groep" },
+  { tekst: "Vrienden/familie betekenen voor mij…", cat: "groep" },
+  { tekst: "Wat betekent 'respect' hebben voor elkaar?", cat: "groep" },
+  { tekst: "Wat gaat goed/minder goed (tot op) vandaag?", cat: "groep" },
+  { tekst: "Hoe beteken jij iets voor anderen?", cat: "groep" },
+  { tekst: "Stel er is iemand in de groep die zich niet meer goed voelt in de klas. Wat raad je die persoon aan?", cat: "groep" },
+  // Waarden & identiteit
+  { tekst: "Welke waarden zijn voor jou belangrijk? Noem er drie.", cat: "waarden" },
+  { tekst: "Welk advies van je ouders zul je altijd onthouden?", cat: "waarden" },
+  { tekst: "Wat is voor jou de belangrijkste levensles die je tot nu toe hebt geleerd?", cat: "waarden" },
+  { tekst: "Wie is jouw rolmodel? Leg uit waarom.", cat: "waarden" },
+  { tekst: "Wat vind jij het belangrijkste in een vriendschap?", cat: "waarden" },
+  { tekst: "Welke eigenschappen bewonder je het meest in andere mensen?", cat: "waarden" },
+  { tekst: "Wat maakt jou gelukkig?", cat: "waarden" },
+  { tekst: "Waar word je blij van?", cat: "waarden" },
+  { tekst: "Waar heb je spijt van?", cat: "waarden" },
+  { tekst: "Wat is het langst telefoongesprek dat je ooit hebt gevoerd?", cat: "waarden" },
+  { tekst: "Noem drie van je beste eigenschappen.", cat: "waarden" },
+  { tekst: "Wat is een van je minder goede eigenschappen?", cat: "waarden" },
+  { tekst: "Op wie ben je het meest trots?", cat: "waarden" },
+  { tekst: "Ben je ergens bang voor?", cat: "waarden" },
+  { tekst: "Welke karaktereigenschap zou je aan iedereen willen geven?", cat: "waarden" },
+  { tekst: "Wat vind je belangrijk dat anderen van jou weten?", cat: "waarden" },
+  { tekst: "Wat bewonder je in je beste vriend?", cat: "waarden" },
+  { tekst: "Waar kan je echt heel boos over worden?", cat: "waarden" },
+  { tekst: "Wat betekent 'anders' zijn voor jou?", cat: "waarden" },
+  { tekst: "Wat is voor jou een voorkeursbehandeling?", cat: "waarden" },
+  { tekst: "Hoe kijk je naar een beweging die opkomt voor zijn/haar overtuigingen?", cat: "waarden" },
+  // Bewustwording
+  { tekst: "Noem drie van je meest inspirerende kwaliteiten.", cat: "bewustwording" },
+  { tekst: "Wat is je passie?", cat: "bewustwording" },
+  { tekst: "Iedere kwaliteit heeft een valkuil. Benoem een kwaliteit en daarbij je valkuil.", cat: "bewustwording" },
+  { tekst: "Welk succes heb je geboekt dankzij een 'het-lukt'-houding?", cat: "bewustwording" },
+  { tekst: "Welk obstakel in jouw leven weerhoudt je ervan je doelen te bereiken?", cat: "bewustwording" },
+  { tekst: "Noem twee sterke punten en twee zwakke punten van jezelf.", cat: "bewustwording" },
+  { tekst: "Waar heb jij moed voor nodig?", cat: "bewustwording" },
+  { tekst: "Ben jij weleens uit jouw comfortzone getreden? Zo ja, wat deed je toen?", cat: "bewustwording" },
+  { tekst: "Waar haal jij je inspiratie vandaan?", cat: "bewustwording" },
+  { tekst: "Geef een voorbeeld van een 'ja-maar-houding'. Hoe zet je dit om in een 'ja-en-houding'?", cat: "bewustwording" },
+  { tekst: "Welke eigenschappen wil je verder ontwikkelen? Welke wil je kwijt?", cat: "bewustwording" },
+  { tekst: "Waar ben je trots op?", cat: "bewustwording" },
+  { tekst: "Bij wie vind je steun?", cat: "bewustwording" },
+  { tekst: "Waar ben je dankbaar voor?", cat: "bewustwording" },
+  { tekst: "Waar krijg je energie van?", cat: "bewustwording" },
+  { tekst: "Hoe geef jij je grenzen aan?", cat: "bewustwording" },
+  { tekst: "Als ik op een positieve manier naar mezelf kijk, dan ben ik…", cat: "bewustwording" },
+  { tekst: "Wat doe je graag (binnen en buiten de school)?", cat: "bewustwording" },
+  { tekst: "Wanneer lijkt de tijd voorbij te vliegen? Waarmee ben je dan bezig?", cat: "bewustwording" },
+  // Toekomst
+  { tekst: "Wat wil je later worden?", cat: "toekomst" },
+  { tekst: "Wat is je grootste droom?", cat: "toekomst" },
+  { tekst: "Welke baan zie je voor jezelf weggelegd?", cat: "toekomst" },
+  { tekst: "Stel dat je tien jaar verder bent. Wat doe jij dan?", cat: "toekomst" },
+  { tekst: "Welke kwaliteiten gaan je het meest helpen om je droom waar te maken?", cat: "toekomst" },
+  { tekst: "Wat is je grootste uitdaging waar je voor staat?", cat: "toekomst" },
+  { tekst: "Als jij jezelf in de toekomst binnen 5 jaar ziet, wat zie je dan?", cat: "toekomst" },
+  { tekst: "Wil je later kinderen, hoeveel?", cat: "toekomst" },
+  { tekst: "Waar wil je straks wonen? Hoe zou je willen wonen?", cat: "toekomst" },
+  { tekst: "Welk doel wil je bereiken?", cat: "toekomst" },
+  { tekst: "Wat is je droombaan?", cat: "toekomst" },
+  { tekst: "Ben je van plan later een wereldreis te maken?", cat: "toekomst" },
+  { tekst: "Op welke manier wil je je persoonlijk blijven ontwikkelen?", cat: "toekomst" },
+  { tekst: "In welke tijd van de geschiedenis zou je graag geboren willen zijn en waarom?", cat: "toekomst" },
+  // Digitaal & online
+  { tekst: "Wie gebruikt FB / Instagram / TikTok / Snapchat …?", cat: "digitaal" },
+  { tekst: "Waarom wil je bepaalde dingen met anderen delen op sociale media?", cat: "digitaal" },
+  { tekst: "Hoe voelt het om je successen met anderen te delen?", cat: "digitaal" },
+  { tekst: "Hoe voelen likes voor jou?", cat: "digitaal" },
+  { tekst: "Heb je met alle vrienden van sociale media ook dagelijks echt contact?", cat: "digitaal" },
+  { tekst: "Vertrouw je ook mensen die je niet kent op internet?", cat: "digitaal" },
+  { tekst: "Is er iemand die ooit al eens over jouw grenzen heen is gegaan (ook online)?", cat: "digitaal" },
+  { tekst: "Welk advies zou jij geven aan iemand die online gepest wordt?", cat: "digitaal" },
+  { tekst: "Als ik online gepest word, dan…", cat: "digitaal" },
+];
+
+const CATEGORIEEN = {
+  kennismaking: { label: "Kennismaking", emoji: "🌍" },
+  school: { label: "School & klas", emoji: "🏫" },
+  groep: { label: "Groep & samen", emoji: "🤝" },
+  waarden: { label: "Waarden & ik", emoji: "💎" },
+  bewustwording: { label: "Bewustwording", emoji: "🧠" },
+  toekomst: { label: "Toekomst", emoji: "🚀" },
+  digitaal: { label: "Digitaal", emoji: "📱" },
+};
+
+const ENERGIZERS = [
+  { naam: "Ik ben de enige die…", uitleg: "Iedereen staat recht. Iemand begint: 'Ik ben de enige die… (bijv. bungeespringen heeft gedaan).' Wie dit ook gedaan heeft, blijft staan. Wie niet, gaat zitten. De cirkel gaat rond. Wie op het einde overblijft, wint." },
+  { naam: "Vertel over jezelf", uitleg: "Iedereen staat recht. Iemand vertelt over zichzelf. Wie overeenkomsten heeft met het verhaal, gaat zitten. Doorgaan tot iedereen zit." },
+  { naam: "Kleur & lichaamsdeel", uitleg: "Noem een lichaamsdeel en een kleur (bijv. 'rood – neus'). Iedereen raakt zo snel mogelijk een voorwerp van die kleur aan met dat lichaamsdeel. Wie als laatste reageert, valt af." },
+  { naam: "Dit is mijn neus…", uitleg: "Ga voor een leerling staan en zeg bijv. 'dit is mijn neus' terwijl je naar je knie wijst. Die leerling moet het tegenovergestelde doen: naar zijn neus wijzen en 'dit is mijn knie' zeggen. Wie zich vergist, valt af." },
+  { naam: "Knie tikken", uitleg: "Leerlingen staan per paar tegenover elkaar, handen op de knieën. Probeer mekaars knie te tikken. Wie getikt wordt, valt af." },
+  { naam: "Mensenknoop", uitleg: "Alle leerlingen staan dicht bij elkaar, steken de rechterarm in de lucht en grijpen een willekeurige hand vast. Probeer deze knoop te ontwarren zonder de handen los te laten." },
+  { naam: "Blad-steen-schaar", uitleg: "Leerlingen staan per paar tegenover elkaar en spelen blad-steen-schaar. De verliezer gaat zitten." },
+  { naam: "Naam – Land – Voorwerp", uitleg: "Duid een leerling aan. Die maakt een zin met voornaam, land en voorwerp die allemaal met dezelfde letter beginnen (bijv. 'Ik ben Dirk uit Denemarken en ik drink graag Duvel')." },
+  { naam: "Ik ben iemand die…", uitleg: "Wie aan de beschrijving voldoet staat recht en gaat daarna opnieuw zitten (bijv. 'Ik ben iemand die graag orde heeft'). Besluit met: 'Beschrijf jezelf nu in één woord en begin met Ik ben…'" },
+  { naam: "Speed daten", uitleg: "Leerlingen staan per paar tegenover elkaar. Ze praten 30 seconden en zoeken gemeenschappelijke interesses. Na 30 seconden schuiven ze door. Als iedereen gesproken heeft, stellen ze mekaar kort voor." },
+];
+
+const MIXERS_ZONDER = [
+  "Neem plaats volgens de datum waarop je jarig bent",
+  "Iedereen die … wisselt van plaats (bijv. 2 broers heeft, graag frieten eet, een sport beoefent)",
+  "Ga zitten op alfabetische volgorde (voornaam, woonplaats, straat…)",
+  "Alle leerlingen die vorig jaar ook op deze school zaten, wisselen van plaats",
+  "Iedereen die een huisdier heeft, wisselt van plaats",
+  "Ga zitten volgens schoenmaat van klein naar groot",
+  "Ga zitten volgens oplopend huisnummer",
+  "Iedereen met jeansbroek / zwarte schoenen / schoenen met veters / bril / blauwe trui / bruine ogen wisselt van plaats",
+];
+
+const MIXERS_MET = [
+  { naam: "Kleurpotloden", uitleg: "Kies een kleur → ga zitten volgens kleurvolgorde regenboog → waarom heb je deze kleur gekozen?" },
+  { naam: "Haribo-snoepjes (1)", uitleg: "Elke leerling krijgt 3 snoepjes: 2 mogen ze opeten, 1 bepaalt hun plaats (alle rode naast elkaar, alle groene…)" },
+  { naam: "Haribo-snoepjes (2)", uitleg: "Elke leerling krijgt 4 snoepjes. Opdracht: wissel tot je een kwartet van dezelfde kleur hebt. Wie een kwartet heeft, gaat zitten." },
+  { naam: "Speelkaarten", uitleg: "Bij binnenkomst krijgt elke leerling een speelkaart. Gaan bij elkaar zitten als ze dezelfde soort hebben (harten / klaver / schoppen / koeken)." },
+  { naam: "Dierennamen", uitleg: "Leerlingen krijgen een kaartje met een dierennaam (koe, paard, leeuw…). Ze bootsen het geluid na. Wie hetzelfde dier nabootst, gaat naast elkaar zitten." },
+];
+
+const STOKKEN = [
+  { emoji: "🎤", naam: "Microfoon (echt of speelgoed)" },
+  { emoji: "⚽", naam: "Bal" },
+  { emoji: "🖊️", naam: "Balpen of stift" },
+  { emoji: "🏑", naam: "Stokje" },
+  { emoji: "🌟", naam: "Decoratief object" },
+  { emoji: "📱", naam: "Nepptelefoon" },
+  { emoji: "🧸", naam: "Knuffeltje" },
+  { emoji: "🪄", naam: "Toverstaf" },
+];
+
+// ===================== INIT =====================
+let actieveFilter = 'alle';
+let willFilter = 'alle';
+
+function init() {
+  // Spreekstokken
+  const stokGrid = document.getElementById('stokGrid');
+  STOKKEN.forEach(s => {
+    stokGrid.innerHTML += `<div class="stok-item"><span class="emoji">${s.emoji}</span>${s.naam}</div>`;
+  });
+
+  // Filter knoppen vragen
+  const fk = document.getElementById('filterKnoppen');
+  fk.innerHTML = `<button class="filter-knop actief" onclick="setFilter('alle', this)">Alle (${VRAGEN.length})</button>`;
+  Object.entries(CATEGORIEEN).forEach(([key, cat]) => {
+    const n = VRAGEN.filter(v => v.cat === key).length;
+    fk.innerHTML += `<button class="filter-knop" onclick="setFilter('${key}', this)">${cat.emoji} ${cat.label} (${n})</button>`;
+  });
+
+  // Filter knoppen willekeurig
+  const wfk = document.getElementById('willFilterKnoppen');
+  wfk.innerHTML = `<button class="filter-knop actief" onclick="setWillFilter('alle', this)">Alle categorieën</button>`;
+  Object.entries(CATEGORIEEN).forEach(([key, cat]) => {
+    wfk.innerHTML += `<button class="filter-knop" onclick="setWillFilter('${key}', this)">${cat.emoji} ${cat.label}</button>`;
+  });
+
+  // Energizers
+  const el = document.getElementById('energizerLijst');
+  ENERGIZERS.forEach(e => {
+    el.innerHTML += `<div class="energizer-item"><div class="enl">⚡ ${e.naam}</div>${e.uitleg}</div>`;
+  });
+
+  // Mixers zonder
+  const mz = document.getElementById('mixerZonder');
+  MIXERS_ZONDER.forEach(m => {
+    mz.innerHTML += `<span class="mixer-tag">${m}</span>`;
+  });
+
+  // Mixers met
+  const mm = document.getElementById('mixerMet');
+  MIXERS_MET.forEach(m => {
+    mm.innerHTML += `<div class="energizer-item" style="border-left-color:var(--oranje)"><div class="enl" style="color:var(--oranje)">🎲 ${m.naam}</div>${m.uitleg}</div>`;
+  });
+
+  filterVragen();
+}
+
+function setFilter(cat, btn) {
+  actieveFilter = cat;
+  document.querySelectorAll('#filterKnoppen .filter-knop').forEach(b => b.classList.remove('actief'));
+  btn.classList.add('actief');
+  document.getElementById('zoekInput').value = '';
+  filterVragen();
+}
+
+function setWillFilter(cat, btn) {
+  willFilter = cat;
+  document.querySelectorAll('#willFilterKnoppen .filter-knop').forEach(b => b.classList.remove('actief'));
+  btn.classList.add('actief');
+}
+
+function filterVragen() {
+  const zoek = document.getElementById('zoekInput').value.toLowerCase().trim();
+  let resultaat = VRAGEN;
+  if (actieveFilter !== 'alle') resultaat = resultaat.filter(v => v.cat === actieveFilter);
+  if (zoek) resultaat = resultaat.filter(v => v.tekst.toLowerCase().includes(zoek));
+
+  const lijst = document.getElementById('vraagLijst');
+  const teller = document.getElementById('vraagTeller');
+  teller.textContent = `${resultaat.length} vraag${resultaat.length !== 1 ? 'en' : ''} gevonden`;
+
+  if (resultaat.length === 0) {
+    lijst.innerHTML = `<div class="leeg-melding"><span class="emoji">🔍</span>Geen vragen gevonden. Probeer een andere zoekterm.</div>`;
+    return;
+  }
+
+  lijst.innerHTML = resultaat.map(v => {
+    const cat = CATEGORIEEN[v.cat];
+    return `<div class="vraag-item">
+      <span class="cat-badge cat-${v.cat}">${cat.emoji}</span>
+      <span class="vraag-tekst">${v.tekst}</span>
+    </div>`;
+  }).join('');
+}
+
+function willekeurigeVraag() {
+  let pool = willFilter === 'alle' ? VRAGEN : VRAGEN.filter(v => v.cat === willFilter);
+  if (pool.length === 0) return;
+  const v = pool[Math.floor(Math.random() * pool.length)];
+  const cat = CATEGORIEEN[v.cat];
+  document.getElementById('willResultaat').textContent = v.tekst;
+  document.getElementById('willCategorie').textContent = `${cat.emoji} ${cat.label}`;
+}
+
+function kopieerWillekeurig() {
+  const tekst = document.getElementById('willResultaat').textContent;
+  if (tekst === 'Klik op de knop voor een vraag') return;
+  navigator.clipboard.writeText(tekst).then(() => {
+    const btn = event.target;
+    btn.textContent = '✅ Gekopieerd!';
+    setTimeout(() => btn.textContent = '📋 Kopieer vraag', 1800);
+  });
+}
+
+function toonSectie(id, btn) {
+  document.querySelectorAll('.sectie').forEach(s => s.classList.remove('actief'));
+  document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('actief'));
+  document.getElementById(id).classList.add('actief');
+  btn.classList.add('actief');
+}
+
+init();
+</script>
+</body>
+</html>
